@@ -37,6 +37,17 @@ Or just open `index.html` in a browser (relative asset paths work from a static 
 
 Deploy as static files anywhere — e.g. GitHub Pages (Settings → Pages → deploy from this branch), Netlify, Vercel, or any static host. No build command needed; publish the repository root.
 
+### Coolify
+
+This repo is Coolify-ready (nginx serves the static files from the `Dockerfile`):
+
+1. Coolify → **Resources → New** → source **Git**: `github.com/banksdada/advisoraconnect-clone`
+2. Build preset: **Dockerfile** → Create (no environment variables needed — it's a static site)
+3. Resource → **Domains**: set the domain with target port **`8080`** (the container's listening port — not 80/443)
+4. Deploy. Health check: `GET /health` returns `200 ok`
+
+Local Docker check: `docker build -t advisoraconnect-clone . && docker run -p 8080:8080 advisoraconnect-clone`
+
 ## Design notes (from capture)
 
 - Font: Inter; body `#172033` on `#f5f7fa`
