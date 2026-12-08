@@ -1,8 +1,8 @@
-# Advisora Connect — Website Clone
+# Advisora Connect — Website
 
-A front-end clone/rebuild of [advisoraconnect.com](https://www.advisoraconnect.com/), built by observing the rendered site (browser capture): layout, colours, typography, page copy and assets. No original source code was used.
+Front-end rebuild of [advisoraconnect.com](https://www.advisoraconnect.com/), built by observing the rendered site (browser capture): layout, colours, typography, page copy and assets. No original source code was used.
 
-> **Disclaimer:** This is an unofficial clone created for demonstration / rebuild purposes. Advisora Connect, its logo, name and content remain the property of Advisora Connect Africa Ltd. This repository is not affiliated with or endorsed by Advisora Connect.
+> **Ownership & hosting:** Advisora Connect belongs to its owner (Advisora Connect Africa Ltd). This repository is the owner's front-end rebuild, intended to replace the previous Vercel-hosted version with a self-hosted deployment (Coolify — see below). The original Vercel/Next.js app included a backend (accounts, live professionals database, multi-step application flows); those parts are **not** in this static repo yet — forms here are front-end only until a backend is wired up.
 
 ## What's included
 
