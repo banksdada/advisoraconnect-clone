@@ -14,7 +14,15 @@
     { name: "Omoshalewa Awomodu", location: "Surulere, Lagos", state: "Lagos", specs: ["Corporate Law", "Real Estate Law", "Governance"], rating: 0.0, reviews: 0, price: "", premium: false, available: false, firm: "firm" },
     { name: "Omobola Adekola", location: "Lagos, Lagos", state: "Lagos", specs: ["International Trade", "Corporate", "Mergers & Acquisitions"], rating: 0.0, reviews: 0, price: "", premium: false, available: true, firm: "firm" },
     { name: "Isioma Okonkwo", location: "Lekki, Lagos", state: "Lagos", specs: ["Corporate Commercial", "Property", "Oil and Gas"], rating: 0.0, reviews: 0, price: "₦15,000/hr", premium: false, available: true, firm: "solo" },
-    { name: "Adejumoke Ajala", location: "Lagos, Lagos", state: "Lagos", specs: ["Telecommunications Law", "Corporate Law", "Company Secretary"], rating: 0.0, reviews: 0, price: "₦15,000/hr", premium: false, available: true, firm: "firm" }
+    { name: "Adejumoke Ajala", location: "Lagos, Lagos", state: "Lagos", specs: ["Telecommunications Law", "Corporate Law", "Company Secretary"], rating: 0.0, reviews: 0, price: "₦15,000/hr", premium: false, available: true, firm: "firm" },
+    /* Remaining named profiles from the live directory (location/specializations not shown there) */
+    { name: "Olaolu Bamigboye", location: "", state: "", specs: [], rating: 0.0, reviews: 0, price: "", premium: false, available: false, firm: "" },
+    { name: "Deji Adebambo", location: "", state: "", specs: [], rating: 0.0, reviews: 0, price: "", premium: false, available: false, firm: "" },
+    { name: "Abiola Oladele", location: "", state: "", specs: [], rating: 0.0, reviews: 0, price: "", premium: false, available: false, firm: "" },
+    { name: "Olaide Awoyera", location: "", state: "", specs: [], rating: 0.0, reviews: 0, price: "", premium: false, available: false, firm: "" },
+    { name: "George Ifeonyemetalu", location: "", state: "", specs: [], rating: 0.0, reviews: 0, price: "", premium: false, available: false, firm: "" },
+    { name: "Olaoluwa Ajala", location: "", state: "", specs: [], rating: 0.0, reviews: 0, price: "", premium: false, available: false, firm: "" },
+    { name: "Jared Mballo", location: "", state: "", specs: [], rating: 0.0, reviews: 0, price: "", premium: false, available: false, firm: "" }
   ];
 
   var SPECIALIZATIONS = [
@@ -73,7 +81,7 @@
       "<div>" +
       '<div class="pro-name">' + esc(p.name) + "</div>" +
       '<div class="badges"><span class="badge badge-verified">Verified</span><span class="badge badge-legal">Legal</span>' + premium + "</div>" +
-      '<div class="pro-location">' + esc(p.location) + "</div>" +
+      '<div class="pro-location">' + esc(p.location || "Location not specified") + "</div>" +
       "</div></div>" +
       '<div class="pro-tags">' + tags + "</div>" +
       '<div class="pro-meta">' +
@@ -106,7 +114,7 @@
       if (state && p.state !== state) return false;
       if (avail === "now" && !p.available) return false;
       if (firm && p.firm !== firm) return false;
-      if (q && p.name.toLowerCase().indexOf(q) === -1) return false;
+      if (q && (p.name + " " + p.location + " " + p.specs.join(" ")).toLowerCase().indexOf(q) === -1) return false;
       return true;
     });
 
@@ -133,6 +141,12 @@
     document.getElementById("f-sort").value = "rating";
     render();
   });
+
+  /* Deep-link support: ?q=Family, ?state=Lagos, ?spec=Corporate (used by the homepage hero search) */
+  var params = new URLSearchParams(window.location.search);
+  if (params.get("q")) document.getElementById("f-search").value = params.get("q");
+  if (params.get("state")) document.getElementById("f-state").value = params.get("state");
+  if (params.get("spec")) document.getElementById("f-spec").value = params.get("spec");
 
   render();
 })();
